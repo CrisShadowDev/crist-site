@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CRIST — Contact / Booking</title>
+<meta name="description" content="One route, direct: phantomorionopera@gmail.com." />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Spectral:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet" />
+</head>
+<body>
+<div id="loader" aria-hidden="true"><img src="/wordmark.svg" alt="" /></div>
+
+<header class="site-header">
+  <a href="/index.html"><img class="header-mark" src="/wordmark.svg" alt="CRIST — the wings weighed against the heart" /></a>
+  <nav class="site-nav" aria-label="Site">
+    <a href="/index.html">Home</a>
+    <a href="/music.html">Music</a>
+    <a href="/visuals.html">Visuals</a>
+    <a href="/lore.html">Lore</a>
+    <a href="/contact.html" aria-current="page">Contact</a>
+  </nav>
+</header>
+
+<main class="page">
+  <h1>Contact / Booking</h1>
+  <p class="lede">One route. Direct.</p>
+
+  <p class="inscription"><a href="mailto:phantomorionopera@gmail.com">phantomorionopera@gmail.com</a></p>
+
+  <form class="contact" id="contact-form">
+    <div>
+      <label for="cf-name">Name</label>
+      <input id="cf-name" name="name" type="text" autocomplete="name" required />
+    </div>
+    <div>
+      <label for="cf-email">Your email</label>
+      <input id="cf-email" name="email" type="email" autocomplete="email" />
+    </div>
+    <div>
+      <label for="cf-message">Message</label>
+      <textarea id="cf-message" name="message" rows="6" required></textarea>
+    </div>
+    <button type="submit">Send</button>
+    <p class="form-note">The form opens your mail and addresses the letter for you. Nothing is stored here.</p>
+  </form>
+
+  <div class="pan-divider" aria-hidden="true">
+    <svg width="26" height="20" viewBox="0 0 24 18" fill="none" stroke="#3d6ea5" stroke-width="1.4"><path d="M12 1v2"/><path d="M12 3 5 10M12 3l7 7"/><path d="M3 10a9 5.5 0 0 0 18 0"/></svg>
+  </div>
+
+  <p class="muted center" style="margin-top:2rem">Elsewhere: the Phantom archive lived at @crazyphantom15.</p>
+</main>
+
+<footer class="site-footer">
+  <img class="footer-mark" src="/wordmark.svg" alt="" />
+  <p class="footer-contact"><a href="mailto:phantomorionopera@gmail.com">phantomorionopera@gmail.com</a></p>
+</footer>
+
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
