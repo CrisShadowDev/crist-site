@@ -1,0 +1,269 @@
+/* CRIST — Concept 02 system. Black and aether blue. No gold. Red only where blood or the heart is. */
+
+:root {
+  --void: #04060d;
+  --deep: #0e2c4c;
+  --steel: #3d6ea5;
+  --steel-dim: #2e5a8c;
+  --letter: #4d80b8;
+  --cyan: #6fb7e8;
+  --cyan-soft: #57b6e8;
+  --heart: #a31625;
+  --sever: #8d1119;
+  --caption: #5f7ea6;
+  --caption-dim: #42597a;
+  --bone: #d9e4f2;
+  --hairline: rgba(61, 110, 165, 0.28);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; background: var(--void); }
+
+body {
+  color: var(--bone);
+  font-family: "Spectral", Georgia, "Times New Roman", serif;
+  font-size: 18px;
+  line-height: 1.65;
+  min-height: 100vh;
+}
+
+::selection { background: var(--deep); color: var(--cyan); }
+
+/* ---------- whole-site background: his uploaded first-cut painting, full-bleed ---------- */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -2;
+  background: url("/site-background.jpg") center center / cover no-repeat;
+}
+body::after {
+  content: ""; position: fixed; inset: 0; z-index: -1;
+  background: linear-gradient(to bottom,
+    rgba(4, 6, 13, 0.88) 0%, rgba(4, 6, 13, 0.80) 45%, rgba(4, 6, 13, 0.90) 100%);
+}
+
+a { color: var(--cyan); text-decoration: none; }
+a:hover { color: var(--bone); }
+
+.display {
+  font-family: "Cinzel", "Times New Roman", serif;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-weight: 600;
+}
+
+/* ---------- loader: the beam settles at its tilt ---------- */
+#loader {
+  position: fixed; inset: 0; z-index: 60;
+  background: var(--void);
+  display: flex; align-items: center; justify-content: center;
+  transition: opacity 0.7s ease;
+}
+#loader img { width: min(420px, 80vw); animation: settle 1.15s ease-out both; }
+#loader.done { opacity: 0; pointer-events: none; }
+@keyframes settle {
+  0% { transform: rotate(1.6deg); opacity: 0; }
+  55% { transform: rotate(-0.7deg); opacity: 1; }
+  100% { transform: rotate(0deg); opacity: 1; }
+}
+
+/* ---------- header: the lockup IS the header ---------- */
+.site-header {
+  border-bottom: 1px solid var(--hairline);
+  padding: 2rem 1.5rem 1.4rem;
+  text-align: center;
+  background:
+    radial-gradient(ellipse 70% 120% at 50% -30%, rgba(14, 44, 76, 0.45), transparent 70%),
+    rgba(4, 6, 13, 0.55);
+}
+.header-mark { width: min(500px, 82vw); height: auto; display: inline-block; }
+.site-nav {
+  margin-top: 1.3rem;
+  display: flex; justify-content: center; gap: 2.4rem; flex-wrap: wrap;
+}
+.site-nav a {
+  font-family: "Cinzel", "Times New Roman", serif;
+  font-size: 0.78rem; letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--caption);
+  transition: transform 0.45s ease, color 0.3s ease;
+  display: inline-block;
+}
+.site-nav a:hover, .site-nav a[aria-current="page"] { color: var(--cyan); }
+.site-nav a:hover { transform: rotate(-0.6deg); }
+
+/* ---------- hero (home) ---------- */
+.hero {
+  position: relative;
+  min-height: 94vh;
+  display: flex; align-items: center; justify-content: center;
+  text-align: center;
+  overflow: hidden;
+}
+.hero-veil {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(to bottom, rgba(4, 6, 13, 0.55) 0%, rgba(4, 6, 13, 0.10) 34%, rgba(4, 6, 13, 0.16) 62%, rgba(4, 6, 13, 0.80) 100%),
+    radial-gradient(ellipse 90% 60% at 50% 45%, transparent 45%, rgba(4, 6, 13, 0.45) 100%);
+}
+.hero-content { position: relative; z-index: 2; padding: 4rem 1.5rem; max-width: 1000px; }
+.hero-mark { width: min(880px, 94vw); height: auto; filter: drop-shadow(0 6px 34px rgba(0, 0, 0, 0.85)); }
+.hero-tagline {
+  margin-top: 1.6rem;
+  font-family: "Cinzel", "Times New Roman", serif;
+  letter-spacing: 0.34em; text-transform: uppercase;
+  font-size: clamp(0.72rem, 2.2vw, 0.95rem);
+  color: var(--cyan);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9);
+}
+.hero-line {
+  margin: 2.2rem auto 0; max-width: 34rem;
+  font-size: 1.12rem; color: var(--bone);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
+}
+.hero-cta { margin-top: 2.6rem; }
+.hero-cta a {
+  font-family: "Cinzel", "Times New Roman", serif;
+  font-size: 0.8rem; letter-spacing: 0.3em; text-transform: uppercase;
+  border: 1px solid var(--steel); padding: 0.85rem 1.9rem;
+  color: var(--cyan); background: rgba(4, 6, 13, 0.6);
+  display: inline-block; transition: transform 0.45s ease, border-color 0.3s ease;
+}
+.hero-cta a:hover { transform: rotate(-0.6deg); border-color: var(--cyan); color: var(--bone); }
+.hero-nav { margin-top: 3rem; display: flex; justify-content: center; gap: 2.4rem; flex-wrap: wrap; }
+.hero-nav a {
+  font-family: "Cinzel", "Times New Roman", serif;
+  font-size: 0.78rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--caption);
+}
+.hero-nav a:hover { color: var(--cyan); }
+
+/* ---------- layout ---------- */
+.page { max-width: 880px; margin: 0 auto; padding: 3.6rem 1.5rem 4.5rem; }
+.page h1 {
+  font-family: "Cinzel", "Times New Roman", serif;
+  font-size: clamp(1.5rem, 4.5vw, 2.2rem);
+  letter-spacing: 0.24em; text-transform: uppercase;
+  color: var(--bone); text-align: center; font-weight: 600;
+}
+.page .lede { text-align: center; color: var(--caption); margin: 1.1rem auto 0; max-width: 36rem; }
+.section { margin-top: 4rem; }
+.section h2 {
+  font-family: "Cinzel", "Times New Roman", serif;
+  font-size: 1.05rem; letter-spacing: 0.28em; text-transform: uppercase;
+  color: var(--letter); text-align: center; font-weight: 600;
+}
+.section p { margin: 1.2rem auto 0; max-width: 38rem; }
+.muted { color: var(--caption); }
+.center { text-align: center; }
+
+/* pan divider */
+.pan-divider {
+  display: flex; align-items: center; gap: 1rem;
+  max-width: 420px; margin: 3.2rem auto 0;
+}
+.pan-divider::before, .pan-divider::after {
+  content: ""; flex: 1; height: 1px; background: var(--hairline);
+}
+.pan-divider svg { display: block; }
+
+/* ---------- track rows: each one a weighing ---------- */
+.tracks { margin-top: 2.2rem; border-top: 1px solid var(--hairline); }
+.track-row {
+  display: flex; align-items: baseline; gap: 1.2rem;
+  padding: 0.95rem 0.4rem;
+  border-bottom: 1px solid var(--hairline);
+  transition: transform 0.45s ease;
+}
+.track-row:hover { transform: rotate(-0.25deg); }
+.track-num {
+  font-family: "Cinzel", "Times New Roman", serif;
+  color: var(--steel); letter-spacing: 0.2em; font-size: 0.85rem;
+  min-width: 2.6rem;
+}
+.track-title { flex: 1; font-size: 1.08rem; }
+.track-title.withheld { color: var(--caption-dim); font-style: italic; }
+.track-meta { color: var(--caption); font-size: 0.92rem; letter-spacing: 0.08em; }
+.track-glyph { align-self: center; flex: none; }
+
+/* ---------- album cover ---------- */
+.cover-wrap { text-align: center; margin-top: 2.6rem; }
+.cover-frame {
+  display: inline-block; position: relative;
+  border: 1px solid var(--steel-dim);
+  padding: 10px; background: rgba(14, 44, 76, 0.18);
+  max-width: min(540px, 92vw);
+}
+.cover-frame img { display: block; width: 100%; height: auto; }
+.coming-soon {
+  margin-top: 1.4rem;
+  font-family: "Cinzel", "Times New Roman", serif;
+  letter-spacing: 0.5em; text-transform: uppercase;
+  font-size: 0.95rem; color: var(--cyan);
+  text-indent: 0.5em;
+}
+
+/* ---------- gallery ---------- */
+.gallery { display: grid; gap: 4rem; margin-top: 3rem; }
+.gallery figure { text-align: center; }
+.gallery img {
+  max-width: 100%; height: auto;
+  border: 1px solid var(--hairline);
+  background: var(--deep);
+}
+.gallery figcaption { margin-top: 0.9rem; color: var(--caption); font-size: 0.95rem; letter-spacing: 0.06em; }
+
+/* ---------- lore pillar gauge ---------- */
+#pillar {
+  position: fixed; left: 14px; top: 0; width: 3px; height: 100vh;
+  background: rgba(61, 110, 165, 0.18); z-index: 40;
+}
+#pillar-fill {
+  width: 100%; height: 0%;
+  background: linear-gradient(to bottom, var(--cyan-soft), var(--steel));
+  box-shadow: 0 0 8px rgba(87, 182, 232, 0.6);
+}
+.testimony p { font-size: 1.14rem; margin-top: 1.6rem; }
+.testimony p:first-child { margin-top: 2.4rem; }
+
+/* ---------- contact ---------- */
+.inscription {
+  text-align: center; margin-top: 2.4rem;
+  font-family: "Cinzel", "Times New Roman", serif;
+  letter-spacing: 0.14em; font-size: clamp(0.95rem, 3.4vw, 1.3rem);
+}
+.inscription a { color: var(--bone); border-bottom: 1px solid var(--steel); padding-bottom: 0.2rem; }
+.inscription a:hover { color: var(--cyan); }
+form.contact { max-width: 560px; margin: 3rem auto 0; display: grid; gap: 1.1rem; }
+form.contact label {
+  font-family: "Cinzel", "Times New Roman", serif;
+  font-size: 0.72rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--caption);
+  display: block; margin-bottom: 0.4rem;
+}
+form.contact input, form.contact textarea {
+  width: 100%; background: rgba(14, 44, 76, 0.22);
+  border: 1px solid var(--steel-dim); color: var(--bone);
+  font: inherit; padding: 0.75rem 0.9rem;
+}
+form.contact input:focus, form.contact textarea:focus { outline: 1px solid var(--cyan); border-color: var(--cyan); }
+form.contact button {
+  font-family: "Cinzel", "Times New Roman", serif;
+  letter-spacing: 0.3em; text-transform: uppercase; font-size: 0.8rem;
+  background: transparent; color: var(--cyan);
+  border: 1px solid var(--steel); padding: 0.9rem 1.6rem; cursor: pointer;
+  transition: transform 0.45s ease, border-color 0.3s ease;
+}
+form.contact button:hover { transform: rotate(-0.6deg); border-color: var(--cyan); color: var(--bone); }
+.form-note { text-align: center; color: var(--caption-dim); font-size: 0.9rem; margin-top: 1rem; }
+
+/* ---------- footer ---------- */
+.site-footer {
+  border-top: 1px solid var(--hairline);
+  padding: 3rem 1.5rem 2.6rem; text-align: center;
+}
+.footer-mark { width: 230px; height: auto; opacity: 0.92; }
+.footer-line { margin-top: 1.1rem; color: var(--caption); font-size: 0.92rem; letter-spacing: 0.1em; }
+.footer-contact { margin-top: 0.5rem; font-size: 0.92rem; }
+
+@media (max-width: 560px) {
+  .site-nav, .hero-nav { gap: 1.3rem; }
+  .track-num { min-width: 2rem; }
+  #pillar { left: 6px; }
+}
