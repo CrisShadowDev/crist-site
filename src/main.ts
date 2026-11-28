@@ -1,4 +1,5 @@
 import './style.css';
+import './player';
 
 // CRIST — small behaviors only. The scale does the rest.
 
