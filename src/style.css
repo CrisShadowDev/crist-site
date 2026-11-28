@@ -253,6 +253,103 @@ form.contact button {
 form.contact button:hover { transform: rotate(-0.6deg); border-color: var(--cyan); color: var(--bone); }
 .form-note { text-align: center; color: var(--caption-dim); font-size: 0.9rem; margin-top: 1rem; }
 
+/* ---------- archive track art + row play ---------- */
+.track-row.has-art { align-items: center; }
+.track-art {
+  width: 54px; height: 54px; flex: none;
+  object-fit: cover; display: block;
+  border: 1px solid var(--hairline);
+  background: var(--deep);
+}
+.track-row.is-current .track-title { color: var(--cyan); }
+.row-play {
+  flex: none; align-self: center;
+  width: 36px; height: 36px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: rgba(4, 6, 13, 0.6); color: var(--cyan);
+  border: 1px solid var(--steel-dim); cursor: pointer;
+  transition: border-color 0.3s ease, color 0.3s ease;
+}
+.row-play:hover { border-color: var(--cyan); color: var(--bone); }
+
+/* ---------- Unholy player ---------- */
+.unholy-player {
+  margin-top: 2.2rem;
+  display: flex; align-items: center; gap: 1.1rem;
+  border: 1px solid var(--hairline);
+  background: rgba(14, 44, 76, 0.16);
+  padding: 1rem 1.2rem;
+}
+.unholy-toggle {
+  flex: none;
+  width: 52px; height: 52px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: rgba(4, 6, 13, 0.65); color: var(--cyan);
+  border: 1px solid var(--steel); cursor: pointer;
+  transition: border-color 0.3s ease, color 0.3s ease, transform 0.45s ease;
+}
+.unholy-toggle:hover { border-color: var(--cyan); color: var(--bone); transform: rotate(-0.6deg); }
+.unholy-meta { flex: 1; min-width: 0; }
+.unholy-title {
+  display: block;
+  font-family: "Cinzel", "Times New Roman", serif;
+  font-size: 0.82rem; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--bone);
+}
+.unholy-sub { display: block; margin-top: 0.3rem; color: var(--caption); font-size: 0.92rem; }
+.unholy-progress {
+  margin-top: 0.6rem; height: 3px;
+  background: rgba(61, 110, 165, 0.25);
+}
+.unholy-progress span {
+  display: block; height: 100%; width: 0%;
+  background: linear-gradient(to right, var(--steel), var(--cyan-soft));
+  box-shadow: 0 0 6px rgba(87, 182, 232, 0.55);
+}
+.unholy-time { flex: none; color: var(--caption); font-size: 0.9rem; letter-spacing: 0.06em; }
+
+/* ---------- floating player dock ---------- */
+.player-dock {
+  position: fixed; right: 16px; bottom: 16px; z-index: 55;
+  display: flex; align-items: center; gap: 0.85rem;
+  max-width: calc(100vw - 32px);
+  background: rgba(4, 6, 13, 0.92);
+  border: 1px solid var(--steel-dim);
+  box-shadow: 0 10px 34px rgba(0, 0, 0, 0.65);
+  padding: 0.55rem 0.85rem 0.55rem 0.55rem;
+  backdrop-filter: blur(6px);
+}
+.player-cover {
+  width: 48px; height: 48px; flex: none;
+  object-fit: cover; display: block;
+  border: 1px solid var(--hairline); background: var(--deep);
+}
+.player-info { display: flex; flex-direction: column; min-width: 0; }
+.player-title {
+  font-family: "Cinzel", "Times New Roman", serif;
+  font-size: 0.8rem; letter-spacing: 0.24em; text-transform: uppercase;
+  color: var(--bone); white-space: nowrap;
+}
+.player-sub { color: var(--caption); font-size: 0.78rem; letter-spacing: 0.05em; white-space: nowrap; }
+.player-controls { display: flex; align-items: center; gap: 0.45rem; }
+.player-btn {
+  border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: transparent; color: var(--cyan);
+  border: 1px solid var(--steel-dim); cursor: pointer;
+  transition: border-color 0.3s ease, color 0.3s ease;
+}
+.player-btn:hover { border-color: var(--cyan); color: var(--bone); }
+.player-btn.toggle { width: 42px; height: 42px; border-color: var(--steel); }
+.player-btn.small { width: 32px; height: 32px; }
+.player-dock.is-playing .player-cover { box-shadow: 0 0 12px rgba(87, 182, 232, 0.35); }
+
+@media (max-width: 560px) {
+  .player-dock { right: 10px; bottom: 10px; left: 10px; }
+  .player-info { flex: 1; }
+  .unholy-player { flex-wrap: wrap; }
+}
+
 /* ---------- footer ---------- */
 .site-footer {
   border-top: 1px solid var(--hairline);
