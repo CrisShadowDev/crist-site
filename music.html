@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>CRIST — Music / Angel Blood</title>
-<meta name="description" content="Angel Blood, the thirteen-track debut by Crist. Coming soon. Plus the archive: recovered singles from the Phantom era." />
+<meta name="description" content="Angel Blood, the thirteen-track debut by Crist. Coming soon — hear the Unholy pre-release instrumental. Plus the Phantom archive: the last release, three songs, playing in sequence." />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -56,6 +56,16 @@
       <div class="track-row" role="listitem"><span class="track-num">XII</span><span class="track-title withheld">Title withheld</span><svg class="track-glyph" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#42597a" stroke-width="1.6" aria-hidden="true"><path d="M20 4C12 4 5 9 4 20c8-1 13-6 14-14"/><path d="M4 20C7 14 11 10 17 7"/></svg></div>
       <div class="track-row" role="listitem"><span class="track-num">XIII</span><span class="track-title withheld">Title withheld</span><svg class="track-glyph" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#42597a" stroke-width="1.6" aria-hidden="true"><path d="M20 4C12 4 5 9 4 20c8-1 13-6 14-14"/><path d="M4 20C7 14 11 10 17 7"/></svg></div>
     </div>
+    <div class="unholy-player">
+      <button class="unholy-toggle" id="unholy-toggle" aria-label="Play Unholy, pre-release instrumental"></button>
+      <div class="unholy-meta">
+        <span class="unholy-title">I. Unholy — Pre-release Instrumental</span>
+        <span class="unholy-sub">The first track, before the voice. Tap to play — it is not part of the archive playlist below.</span>
+        <div class="unholy-progress" aria-hidden="true"><span id="unholy-progress-fill"></span></div>
+      </div>
+      <span class="unholy-time" id="unholy-time">4:15</span>
+      <audio id="unholy-audio" src="/audio/unholy.mp3" preload="metadata"></audio>
+    </div>
     <p class="muted center" style="margin-top:1.4rem">Aether Rain is confirmed for the album. Its place in the sequence is not yet set. The remaining titles are withheld until the weighing is done.</p>
   </section>
 
@@ -65,12 +75,26 @@
 
   <section class="section">
     <h2>The Archive — Phantom</h2>
-    <p>Before Crist, there was Phantom. <em>Back From The Dead</em> was the first album — the neon skull, the EP era. It never got the release it was owed. Four songs were recovered from the only surviving copies. They stand here as they were.</p>
-    <div class="tracks" role="list" aria-label="Phantom archive">
-      <div class="track-row" role="listitem"><span class="track-num">—</span><span class="track-title">Enemy</span><span class="track-meta">3:59</span></div>
-      <div class="track-row" role="listitem"><span class="track-num">—</span><span class="track-title">Brother</span><span class="track-meta">2:42</span></div>
-      <div class="track-row" role="listitem"><span class="track-num">—</span><span class="track-title">Matrix</span><span class="track-meta">3:36</span></div>
-      <div class="track-row" role="listitem"><span class="track-num">—</span><span class="track-title">The Screams</span><span class="track-meta">3:56</span></div>
+    <p>Before Crist, there was Phantom. <em>Back From The Dead</em> was the first album — the neon skull, the EP era. It never got the release it was owed. The last Phantom release was three songs, recovered from the only surviving copies. They stand here as they were, each with its own skull in its own color, and they play in sequence while you are on the site.</p>
+    <div class="tracks" role="list" aria-label="Phantom archive — the last release">
+      <div class="track-row has-art" role="listitem">
+        <img class="track-art" src="/covers/phantom-brother.png" alt="Brother cover art — the Phantom skull in its neon spiral treatment" />
+        <span class="track-title">Brother</span>
+        <span class="track-meta">2:42</span>
+        <button class="row-play" data-play-track="0" aria-label="Play Brother"></button>
+      </div>
+      <div class="track-row has-art" role="listitem">
+        <img class="track-art" src="/covers/phantom-matrix.png" alt="Matrix cover art — the Phantom skull in its green and magenta treatment" />
+        <span class="track-title">Matrix</span>
+        <span class="track-meta">3:36</span>
+        <button class="row-play" data-play-track="1" aria-label="Play Matrix"></button>
+      </div>
+      <div class="track-row has-art" role="listitem">
+        <img class="track-art" src="/covers/phantom-enemy.png" alt="Enemy cover art — the Phantom skull in its glitch treatment" />
+        <span class="track-title">Enemy</span>
+        <span class="track-meta">3:59</span>
+        <button class="row-play" data-play-track="2" aria-label="Play Enemy"></button>
+      </div>
     </div>
     <p class="muted center" style="margin-top:1.4rem">Phantom is not Crist. Different name, different sound, different world. The Phantom catalog lived at @crazyphantom15.</p>
   </section>
